@@ -39,4 +39,11 @@ return [
         'base_url' => env('RAWG_API_BASE_URL', 'https://api.rawg.io/api'),
     ],
 
+    'igdb' => [
+        'client_id' => env('IGDB_CLIENT_ID'),
+        'client_secret' => env('IGDB_CLIENT_SECRET'),
+        'base_url' => env('IGDB_API_BASE_URL', 'https://api.igdb.com/v4'),
+        'token_url' => env('TWITCH_TOKEN_URL', 'https://id.twitch.tv/oauth2/token'),
+    ],
+
 ];

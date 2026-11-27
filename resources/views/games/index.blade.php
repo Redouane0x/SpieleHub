@@ -65,7 +65,7 @@
             <!-- Grille de jeux -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($games as $game)
-                    <a href="{{ route('games.show', $game) }}"
+                    <a href="{{ route('games.show', $game->slug) }}"
                        class="group bg-slate-900 border border-slate-800 hover:border-indigo-500/60 rounded-2xl p-6 flex flex-col justify-between shadow-md hover:shadow-indigo-950/30 hover:-translate-y-0.5 transition duration-200 overflow-hidden">
                         <div>
                             <!-- Bloc image de couverture -->
@@ -108,7 +108,10 @@
                             </h3>
 
                             <p class="text-xs font-medium text-slate-400 mt-1">
-                                {{ $game->developer }} <span class="mx-1">•</span> {{ $game->platform }}
+                                @if($game->developer)
+                                    {{ $game->developer }} <span class="mx-1">•</span>
+                                @endif
+                                {{ $game->platform }}
                             </p>
 
                             <p class="text-sm text-slate-300/90 mt-3 line-clamp-3 leading-relaxed">

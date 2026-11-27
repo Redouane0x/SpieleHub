@@ -3,20 +3,44 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Services\IgdbGameService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class GameController extends Controller
 {
+    public function __construct(private readonly IgdbGameService $igdbGameService) {}
+
     public function index(Request $request): View
     {
-        $query = Game::query()
-            ->withAvg('ratings', 'score')
-            ->withCount('reviews');
+        $search = trim($request->string('search')->toString());
+        $genre = trim($request->string('genre')->toString());
+        $status = $request->string('status')->toString();
 
-        // Filtre de recherche
-        if ($request->filled('search')) {
-            $search = trim($request->string('search')->toString());
+        $apiUnavailable = false;
+        $games = null;
+
+        if ($search !== '') {
+            $games = $this->igdbGameService->searchGames(
+                search: $search,
+                page: max(1, $request->integer('page', 1)),
+                perPage: 12,
+                genre: $genre !== '' ? $genre : null,
+                status: in_array($status, ['released', 'upcoming'], true) ? $status : null,
+                path: $request->url(),
+                query: $request->query(),
+            );
+
+            if ($games === null) {
+                $apiUnavailable = true;
+            }
+        }
+
+        if ($games === null) {
+            $query = Game::query()
+                ->withAvg('ratings', 'score')
+                ->withCount('reviews');
+
             if ($search !== '') {
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', "%{$search}%")
@@ -24,32 +48,24 @@ class GameController extends Controller
                         ->orWhere('genre', 'like', "%{$search}%");
                 });
             }
-        }
 
-        // Filtre par genre
-        if ($request->filled('genre')) {
-            $genre = trim($request->string('genre')->toString());
             if ($genre !== '') {
                 $query->where('genre', $genre);
             }
-        }
 
-        // Filtre par statut (sorti/à venir)
-        if ($request->filled('status')) {
-            $status = $request->string('status')->toString();
             if ($status === 'released') {
                 $query->where('is_released', true);
             } elseif ($status === 'upcoming') {
                 $query->where('is_released', false);
             }
-        }
 
-        // Récupération des jeux avec priorisation sur ceux ayant une cover, puis tri par date
-        $games = $query
-            ->orderByRaw('CASE WHEN cover_url IS NOT NULL AND cover_url != "" THEN 0 ELSE 1 END')
-            ->orderByDesc('release_date')
-            ->paginate(12)
-            ->withQueryString();
+            // Récupération des jeux avec priorisation sur ceux ayant une cover, puis tri par date
+            $games = $query
+                ->orderByRaw('CASE WHEN cover_url IS NOT NULL AND cover_url != "" THEN 0 ELSE 1 END')
+                ->orderByDesc('release_date')
+                ->paginate(12)
+                ->withQueryString();
+        }
 
         // Liste des genres uniques pour le filtre
         $genres = Game::query()
@@ -59,7 +75,7 @@ class GameController extends Controller
             ->orderBy('genre')
             ->pluck('genre');
 
-        return view('games.index', compact('games', 'genres'));
+        return view('games.index', compact('games', 'genres', 'apiUnavailable'));
     }
 
     public function show(Game $game): View
