@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Game;
 use Carbon\Carbon;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
@@ -26,21 +27,29 @@ class IgdbGameService
             return null;
         }
 
-        try {
-            $token = Http::asForm()->timeout(10)->post(
-                config('services.igdb.token_url', 'https://id.twitch.tv/oauth2/token'),
-                [
-                    'client_id' => $clientId,
-                    'client_secret' => $clientSecret,
-                    'grant_type' => 'client_credentials',
-                ],
-            )->json('access_token');
-        } catch (\Throwable) {
-            return null;
-        }
+        $token = Cache::get('igdb_access_token');
 
         if (!$token) {
-            return null;
+            try {
+                $tokenResponse = Http::asForm()->timeout(10)->post(
+                    config('services.igdb.token_url', 'https://id.twitch.tv/oauth2/token'),
+                    [
+                        'client_id' => $clientId,
+                        'client_secret' => $clientSecret,
+                        'grant_type' => 'client_credentials',
+                    ],
+                );
+            } catch (\Throwable) {
+                return null;
+            }
+
+            $token = $tokenResponse->json('access_token');
+            if (!$token) {
+                return null;
+            }
+
+            $expiresIn = (int) $tokenResponse->json('expires_in', 3600);
+            Cache::put('igdb_access_token', $token, now()->addSeconds(max(60, $expiresIn - 300)));
         }
 
         $page = max(1, $page);
