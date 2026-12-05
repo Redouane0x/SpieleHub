@@ -78,6 +78,7 @@ class IgdbGameService
                 ->whereIn('slug', $slugs)
                 ->withAvg('ratings', 'score')
                 ->withCount('reviews')
+                ->withSum('hypes', 'hype_level')
                 ->get()
                 ->keyBy('slug')
             : collect();
@@ -99,6 +100,7 @@ class IgdbGameService
             $game = new Game($attributes);
             $game->setAttribute('ratings_avg_score', null);
             $game->setAttribute('reviews_count', 0);
+            $game->setAttribute('hypes_sum_hype_level', 0);
             $games->push($game);
         }
 

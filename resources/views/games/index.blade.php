@@ -128,9 +128,14 @@
                                 <span class="text-slate-500">/ 5</span>
                             </div>
 
-                            <span class="text-slate-400 font-medium">
-                                {{ $game->reviews_count }} avis
-                            </span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-amber-400 font-semibold">
+                                    Hype : {{ (int) ($game->hypes_sum_hype_level ?? 0) }} pt(s)
+                                </span>
+                                <span class="text-slate-400 font-medium">
+                                    {{ $game->reviews_count }} avis
+                                </span>
+                            </div>
                         </div>
                     </a>
                 @empty

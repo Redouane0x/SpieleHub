@@ -39,7 +39,8 @@ class GameController extends Controller
         if ($games === null) {
             $query = Game::query()
                 ->withAvg('ratings', 'score')
-                ->withCount('reviews');
+                ->withCount('reviews')
+                ->withSum('hypes', 'hype_level');
 
             if ($search !== '') {
                 $query->where(function ($q) use ($search) {
