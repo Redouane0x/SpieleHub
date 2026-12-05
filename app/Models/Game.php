@@ -31,6 +31,11 @@ class Game extends Model
         ];
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function ratings(): HasMany
     {
         return $this->hasMany(Rating::class);

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 // Catalogue public & fiche détail d'un jeu
 Route::get('/', [GameController::class, 'index'])->name('home');
 Route::get('/games', [GameController::class, 'index'])->name('games.index');
-Route::get('/games/{game:slug}', [GameController::class, 'show'])->name('games.show');
+Route::get('/games/{slug}', [GameController::class, 'show'])->name('games.show');
 
 // Espace connecté (Breeze + notation & avis)
 Route::get('/dashboard', function () {
@@ -22,8 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Notation et publication d'avis sur un jeu
-    Route::post('/games/{game:slug}/ratings', [RatingController::class, 'store'])->name('games.ratings.store');
-    Route::post('/games/{game:slug}/reviews', [ReviewController::class, 'store'])->name('games.reviews.store');
+    Route::post('/games/{slug}/ratings', [RatingController::class, 'store'])->name('games.ratings.store');
+    Route::post('/games/{slug}/reviews', [ReviewController::class, 'store'])->name('games.reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 

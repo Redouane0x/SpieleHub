@@ -2,18 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Game;
 use App\Models\Rating;
+use App\Services\IgdbGameService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class RatingController extends Controller
 {
-    public function store(Request $request, Game $game): RedirectResponse
+    public function __construct(private readonly IgdbGameService $igdbGameService) {}
+
+    public function store(Request $request, string $slug): RedirectResponse
     {
         $validated = $request->validate([
             'score' => ['required', 'integer', 'min:1', 'max:5'],
         ]);
+
+        $game = $this->igdbGameService->findOrCreateBySlug($slug);
+        if ($game === null) {
+            abort(404);
+        }
 
         Rating::updateOrCreate(
             [
@@ -22,7 +29,7 @@ class RatingController extends Controller
             ],
             [
                 'score' => $validated['score'],
-            ]
+            ],
         );
 
         return back()->with('status', 'Votre note a bien été enregistrée.');

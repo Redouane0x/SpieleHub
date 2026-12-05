@@ -78,14 +78,24 @@ class GameController extends Controller
         return view('games.index', compact('games', 'genres', 'apiUnavailable'));
     }
 
-    public function show(Game $game): View
+    public function show(string $slug): View
     {
-        // Chargement des relations nécessaires pour la fiche détail
-        $game->load([
-            'reviews.user', // Pour afficher l'auteur de chaque avis
-            'ratings',      // Pour calculer la moyenne et la note de l'utilisateur
-            'hypes',        // Pour le compteur de hype
-        ]);
+        $game = Game::query()
+            ->where('slug', $slug)
+            ->with([
+                'reviews.user',
+                'ratings',
+                'hypes',
+            ])
+            ->first();
+
+        if ($game === null) {
+            $game = $this->igdbGameService->findBySlug($slug);
+
+            if ($game === null) {
+                abort(404);
+            }
+        }
 
         // Calcul de la note moyenne
         $averageRating = $game->ratings->isNotEmpty()

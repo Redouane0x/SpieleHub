@@ -48,9 +48,17 @@
                         </div>
 
                         <p class="text-sm text-slate-400 pt-1">
-                            <strong class="text-slate-200">{{ $game->developer }}</strong>
-                            @if($game->publisher) • Éditeur : {{ $game->publisher }} @endif
-                            @if($game->platform) • {{ $game->platform }} @endif
+                            @if($game->developer)
+                                <strong class="text-slate-200">{{ $game->developer }}</strong>
+                            @endif
+                            @if($game->publisher)
+                                @if($game->developer) • @endif
+                                Éditeur : {{ $game->publisher }}
+                            @endif
+                            @if($game->platform)
+                                @if($game->developer || $game->publisher) • @endif
+                                {{ $game->platform }}
+                            @endif
                         </p>
 
                         @if($game->release_date)
@@ -83,7 +91,7 @@
 
                 <!-- Formulaire de notation -->
                 @auth
-                    <form method="POST" action="{{ route('games.ratings.store', $game) }}"
+                    <form method="POST" action="{{ route('games.ratings.store', $game->slug) }}"
                           class="pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3">
                         @csrf
                         <label for="score" class="text-sm font-medium text-slate-300">
@@ -115,7 +123,7 @@
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-lg">
                     <h3 class="text-lg font-bold text-white mb-4">Publier un avis</h3>
 
-                    <form method="POST" action="{{ route('games.reviews.store', $game) }}" class="space-y-4">
+                    <form method="POST" action="{{ route('games.reviews.store', $game->slug) }}" class="space-y-4">
                         @csrf
 
                         <div>
