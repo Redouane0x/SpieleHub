@@ -107,16 +107,21 @@ class GameController extends Controller
             ? $game->ratings->firstWhere('user_id', auth()->id())
             : null;
 
-        // Calcul du niveau de hype
         $hypeScore = (int) $game->hypes->sum('hype_level');
         $hypeCount = $game->hypes->count();
+        $userHype = auth()->check()
+            ? $game->hypes
+                ->where('user_id', auth()->id())
+                ->firstWhere('is_post_release', (bool) $game->is_released)
+            : null;
 
         return view('games.show', compact(
             'game',
             'averageRating',
             'userRating',
             'hypeScore',
-            'hypeCount'
+            'hypeCount',
+            'userHype'
         ));
     }
 }

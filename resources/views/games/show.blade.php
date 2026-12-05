@@ -110,6 +110,37 @@
                             Enregistrer la note
                         </button>
                     </form>
+
+                    <div class="pt-4 border-t border-slate-800/70 flex flex-wrap items-center gap-3">
+                        <form method="POST" action="{{ route('games.hypes.store', $game->slug) }}"
+                              class="flex flex-wrap items-center gap-3">
+                            @csrf
+                            <label for="hype_level" class="text-sm font-medium text-slate-300">
+                                Ta hype :
+                            </label>
+                            <select id="hype_level" name="hype_level"
+                                    class="rounded-xl bg-slate-950 border-slate-700 text-slate-100 text-sm focus:border-amber-500 focus:ring-amber-500">
+                                <option value="1" @selected(optional($userHype)->hype_level === 1)>1 - Curieux</option>
+                                <option value="2" @selected(optional($userHype)->hype_level === 2)>2 - Attendu</option>
+                                <option value="3" @selected(optional($userHype)->hype_level === 3)>3 - Très attendu</option>
+                            </select>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-semibold rounded-xl shadow transition">
+                                Enregistrer la hype
+                            </button>
+                        </form>
+
+                        @if($userHype)
+                            <form method="POST" action="{{ route('games.hypes.destroy', $game->slug) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-xl transition">
+                                    Retirer
+                                </button>
+                            </form>
+                        @endif
+                    </div>
                 @else
                     <p class="pt-5 border-t border-slate-800 text-sm text-slate-400">
                         <a href="{{ route('login') }}" class="text-indigo-400 font-medium hover:underline">Connecte-toi</a>

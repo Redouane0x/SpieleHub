@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\HypeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\ReviewController;
@@ -21,8 +22,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Notation et publication d'avis sur un jeu
+    // Notation, hype et publication d'avis sur un jeu
     Route::post('/games/{slug}/ratings', [RatingController::class, 'store'])->name('games.ratings.store');
+    Route::post('/games/{slug}/hypes', [HypeController::class, 'store'])->name('games.hypes.store');
+    Route::delete('/games/{slug}/hypes', [HypeController::class, 'destroy'])->name('games.hypes.destroy');
     Route::post('/games/{slug}/reviews', [ReviewController::class, 'store'])->name('games.reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
