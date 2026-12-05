@@ -109,6 +109,12 @@ class GameController extends Controller
 
         $hypeScore = (int) $game->hypes->sum('hype_level');
         $hypeCount = $game->hypes->count();
+        $preReleaseHypes = $game->hypes->where('is_post_release', false);
+        $postReleaseHypes = $game->hypes->where('is_post_release', true);
+        $preHypeScore = (int) $preReleaseHypes->sum('hype_level');
+        $preHypeCount = $preReleaseHypes->count();
+        $postHypeScore = (int) $postReleaseHypes->sum('hype_level');
+        $postHypeCount = $postReleaseHypes->count();
         $userHype = auth()->check()
             ? $game->hypes
                 ->where('user_id', auth()->id())
@@ -121,6 +127,10 @@ class GameController extends Controller
             'userRating',
             'hypeScore',
             'hypeCount',
+            'preHypeScore',
+            'preHypeCount',
+            'postHypeScore',
+            'postHypeCount',
             'userHype'
         ));
     }

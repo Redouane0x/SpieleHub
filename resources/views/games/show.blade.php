@@ -149,6 +149,46 @@
                 @endauth
             </div>
 
+            @php
+                $totalPhaseHype = $preHypeScore + $postHypeScore;
+                $preHypePercent = $totalPhaseHype > 0 ? (int) round(($preHypeScore / $totalPhaseHype) * 100) : 0;
+                $postHypePercent = $totalPhaseHype > 0 ? 100 - $preHypePercent : 0;
+                $hypeDelta = $postHypeScore - $preHypeScore;
+            @endphp
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold text-white">Historique de la hype</h3>
+                    @if($game->is_released && ($preHypeCount > 0 || $postHypeCount > 0))
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">
+                            Évolution après sortie : {{ $hypeDelta > 0 ? '+' . $hypeDelta : $hypeDelta }} pt(s)
+                        </span>
+                    @endif
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span class="font-medium text-amber-400">
+                        Avant sortie : {{ $preHypeScore }} pt(s) ({{ $preHypeCount }})
+                    </span>
+                    <span class="font-medium text-indigo-400">
+                        Après sortie : {{ $postHypeScore }} pt(s) ({{ $postHypeCount }})
+                    </span>
+                </div>
+
+                <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden flex">
+                    @if($preHypePercent > 0)
+                        <div class="h-full bg-amber-500" style="width: {{ $preHypePercent }}%"></div>
+                    @endif
+                    @if($postHypePercent > 0)
+                        <div class="h-full bg-indigo-500" style="width: {{ $postHypePercent }}%"></div>
+                    @endif
+                </div>
+
+                @if(!$game->is_released)
+                    <p class="text-xs text-slate-500">La part « Après sortie » se remplira dès la sortie du jeu.</p>
+                @endif
+            </div>
+
             <!-- Formulaire d'avis -->
             @auth
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-lg">
