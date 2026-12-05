@@ -15,7 +15,7 @@ class IgdbGameService
     private const FIELDS = 'id,name,slug,summary,first_release_date,cover.image_id,genres.name,platforms.name,platforms.abbreviation,involved_companies.developer,involved_companies.publisher,involved_companies.company.name,game_type';
 
     public function searchGames(
-        string $search,
+        ?string $search = null,
         int $page = 1,
         int $perPage = 12,
         ?string $genre = null,
@@ -25,13 +25,15 @@ class IgdbGameService
     ): ?LengthAwarePaginator {
         $page = max(1, $page);
         $offset = ($page - 1) * $perPage;
-        $search = trim($search);
+        $search = trim((string) $search);
 
         $where = ['version_parent = null', 'game_type = (0,8,9,10)'];
         $todayEnd = Carbon::today()->endOfDay()->timestamp;
 
         if ($status === 'upcoming') {
-            $where[] = "(first_release_date > {$todayEnd} | first_release_date = null)";
+            $where[] = $search !== ''
+                ? "(first_release_date > {$todayEnd} | first_release_date = null)"
+                : "first_release_date > {$todayEnd}";
         } elseif ($status === 'released') {
             $where[] = "(first_release_date != null & first_release_date <= {$todayEnd})";
         }
@@ -41,11 +43,24 @@ class IgdbGameService
             $where[] = "genres.name ~ *\"{$genre}\"*";
         }
 
-        $body = 'fields '.self::FIELDS.";\n"
-            ."search \"{$search}\";\n"
-            .'where '.implode(' & ', $where).";\n"
-            ."limit {$perPage};\n"
-            ."offset {$offset};";
+        $lines = ['fields '.self::FIELDS.';'];
+
+        if ($search !== '') {
+            $lines[] = "search \"{$search}\";";
+        }
+
+        $lines[] = 'where '.implode(' & ', $where).';';
+
+        if ($search === '') {
+            $lines[] = $status === 'upcoming'
+                ? 'sort first_release_date asc;'
+                : 'sort first_release_date desc;';
+        }
+
+        $lines[] = "limit {$perPage};";
+        $lines[] = "offset {$offset};";
+
+        $body = implode("\n", $lines);
 
         $response = $this->postGames($body);
         if ($response === null) {

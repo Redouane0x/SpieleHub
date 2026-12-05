@@ -20,7 +20,7 @@ class GameController extends Controller
         $apiUnavailable = false;
         $games = null;
 
-        if ($search !== '') {
+        if ($search !== '' || $status === 'upcoming') {
             $games = $this->igdbGameService->searchGames(
                 search: $search,
                 page: max(1, $request->integer('page', 1)),
