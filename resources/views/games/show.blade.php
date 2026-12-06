@@ -237,7 +237,10 @@
                     <article class="p-5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
                             <div>
-                                <strong class="text-slate-100 font-semibold">{{ $review->user->name }}</strong>
+                                <a href="{{ route('users.show', $review->user) }}"
+                                   class="font-semibold text-slate-100 hover:text-indigo-400 hover:underline transition">
+                                    {{ $review->user->name }}
+                                </a>
                                 <span class="mx-1">•</span>
                                 <span>{{ $review->created_at->diffForHumans() }}</span>
                             </div>

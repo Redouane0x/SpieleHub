@@ -101,7 +101,7 @@
                                 @if($review->title)
                                     <div class="text-sm font-medium text-indigo-300">{{ $review->title }}</div>
                                 @endif
-                                <p class="text-sm text-slate-400 line-clamp-2">{{ $review->body }}</p>
+                                <p class="text-sm text-slate-400 line-clamp-2">{{ $review->content }}</p>
                             </a>
                         @endif
                     @empty

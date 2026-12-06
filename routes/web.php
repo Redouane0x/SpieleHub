@@ -6,12 +6,14 @@ use App\Http\Controllers\HypeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Catalogue public & fiche détail d'un jeu
 Route::get('/', [GameController::class, 'index'])->name('home');
 Route::get('/games', [GameController::class, 'index'])->name('games.index');
 Route::get('/games/{slug}', [GameController::class, 'show'])->name('games.show');
+Route::get('/user/{user:name}', UserProfileController::class)->name('users.show');
 
 // Espace connecté (Breeze + notation & avis)
 Route::get('/dashboard', DashboardController::class)

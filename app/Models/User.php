@@ -67,4 +67,28 @@ class User extends Authenticatable
             ->withPivot(['hype_level', 'is_post_release'])
             ->withTimestamps();
     }
+
+    public function profileActivityData(): array
+    {
+        $ratings = $this->ratings()
+            ->with('game')
+            ->latest()
+            ->get();
+
+        $reviews = $this->reviews()
+            ->with('game')
+            ->latest()
+            ->get();
+
+        $hypes = $this->hypes()
+            ->with('game')
+            ->latest()
+            ->get();
+
+        $averageUserRating = $ratings->isNotEmpty()
+            ? round((float) $ratings->avg('score'), 1)
+            : null;
+
+        return compact('ratings', 'reviews', 'hypes', 'averageUserRating');
+    }
 }
