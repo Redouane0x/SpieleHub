@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Models\Genre;
 use App\Services\IgdbGameService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -79,13 +80,7 @@ class GameController extends Controller
                 ->withQueryString();
         }
 
-        // Liste des genres uniques pour le filtre
-        $genres = Game::query()
-            ->whereNotNull('genre')
-            ->where('genre', '!=', '')
-            ->distinct()
-            ->orderBy('genre')
-            ->pluck('genre');
+        $genres = Genre::query()->orderBy('name')->pluck('name');
 
         return view('games.index', compact('games', 'genres', 'apiUnavailable'));
     }

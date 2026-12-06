@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Game;
+use App\Models\Genre;
 use App\Services\IgdbGameService;
 use Illuminate\Database\Seeder;
 
@@ -10,9 +11,13 @@ class GameSeeder extends Seeder
 {
     public function run(): void
     {
-        $games = app(IgdbGameService::class)->fetchTopRatedGames(30);
+        $igdb = app(IgdbGameService::class);
 
-        foreach ($games as $gameData) {
+        foreach ($igdb->getGenres() as $genreName) {
+            Genre::firstOrCreate(['name' => $genreName]);
+        }
+
+        foreach ($igdb->fetchTopRatedGames(30) as $gameData) {
             Game::updateOrCreate(
                 ['slug' => $gameData['slug']],
                 $gameData,

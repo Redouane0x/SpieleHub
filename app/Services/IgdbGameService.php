@@ -201,7 +201,24 @@ class IgdbGameService
         return $games;
     }
 
-    private function postGames(string $body): ?Response
+    public function getGenres(): array
+    {
+        $response = $this->postGames("fields name;\nsort name asc;\nlimit 50;", '/genres');
+        if ($response === null) {
+            return [];
+        }
+
+        $genres = [];
+        foreach ($response->json() as $item) {
+            if (is_array($item) && !empty($item['name'])) {
+                $genres[] = $item['name'];
+            }
+        }
+
+        return $genres;
+    }
+
+    private function postGames(string $body, string $endpoint = '/games'): ?Response
     {
         $clientId = config('services.igdb.client_id');
         if (!$clientId) {
@@ -213,7 +230,7 @@ class IgdbGameService
             return null;
         }
 
-        $url = rtrim((string) config('services.igdb.base_url', 'https://api.igdb.com/v4'), '/').'/games';
+        $url = rtrim((string) config('services.igdb.base_url', 'https://api.igdb.com/v4'), '/').$endpoint;
 
         try {
             $response = Http::timeout(10)
