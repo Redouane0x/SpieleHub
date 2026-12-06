@@ -170,6 +170,30 @@ class IgdbGameService
         );
     }
 
+    public function fetchTopRatedGames(int $limit = 30): array
+    {
+        $body = 'fields '.self::FIELDS.";\n"
+            ."where version_parent = null & game_type = (0,8,9,10) & total_rating != null & total_rating_count >= 50;\n"
+            ."sort total_rating desc;\n"
+            ."limit {$limit};";
+
+        $response = $this->postGames($body);
+        if ($response === null) {
+            return [];
+        }
+
+        $games = [];
+        foreach ($response->json() as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+
+            $games[] = $this->mapAttributes($item);
+        }
+
+        return $games;
+    }
+
     private function postGames(string $body): ?Response
     {
         $clientId = config('services.igdb.client_id');
