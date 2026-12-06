@@ -20,7 +20,7 @@
             <!-- Barre de recherche & filtres -->
             <form method="GET" action="{{ route('games.index') }}"
                   class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-12 gap-3">
-                <div class="md:col-span-5">
+                <div class="md:col-span-4">
                     <input
                         type="text"
                         name="search"
@@ -30,7 +30,7 @@
                     />
                 </div>
 
-                <div class="md:col-span-3">
+                <div class="md:col-span-2">
                     <select name="genre"
                             class="w-full rounded-xl bg-slate-950 border-slate-800 text-slate-200 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">Tous les genres</option>
@@ -46,6 +46,15 @@
                         <option value="">Tous les statuts</option>
                         <option value="released" @selected(request('status') === 'released')>Sortis</option>
                         <option value="upcoming" @selected(request('status') === 'upcoming')>À venir</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <select name="sort"
+                            class="w-full rounded-xl bg-slate-950 border-slate-800 text-slate-200 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <option value="recent" @selected(request('sort', 'recent') === 'recent')>Plus récents</option>
+                        <option value="rating" @selected(request('sort') === 'rating')>Mieux notés</option>
+                        <option value="hype" @selected(request('sort') === 'hype')>Plus de hype</option>
                     </select>
                 </div>
 

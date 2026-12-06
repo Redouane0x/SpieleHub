@@ -22,6 +22,7 @@ class IgdbGameService
         ?string $status = null,
         string $path = '/games',
         array $query = [],
+        string $sort = 'recent',
     ): ?LengthAwarePaginator {
         $page = max(1, $page);
         $offset = ($page - 1) * $perPage;
@@ -52,9 +53,15 @@ class IgdbGameService
         $lines[] = 'where '.implode(' & ', $where).';';
 
         if ($search === '') {
-            $lines[] = $status === 'upcoming'
-                ? 'sort first_release_date asc;'
-                : 'sort first_release_date desc;';
+            if ($sort === 'hype') {
+                $lines[] = 'sort hypes desc;';
+            } elseif ($sort === 'rating') {
+                $lines[] = 'sort total_rating desc;';
+            } else {
+                $lines[] = $status === 'upcoming'
+                    ? 'sort first_release_date asc;'
+                    : 'sort first_release_date desc;';
+            }
         }
 
         $lines[] = "limit {$perPage};";

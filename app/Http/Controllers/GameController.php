@@ -16,6 +16,10 @@ class GameController extends Controller
         $search = trim($request->string('search')->toString());
         $genre = trim($request->string('genre')->toString());
         $status = $request->string('status')->toString();
+        $sort = $request->string('sort')->toString();
+        if (!in_array($sort, ['recent', 'rating', 'hype'], true)) {
+            $sort = 'recent';
+        }
 
         $apiUnavailable = false;
         $games = null;
@@ -29,6 +33,7 @@ class GameController extends Controller
                 status: in_array($status, ['released', 'upcoming'], true) ? $status : null,
                 path: $request->url(),
                 query: $request->query(),
+                sort: $sort,
             );
 
             if ($games === null) {
@@ -60,10 +65,16 @@ class GameController extends Controller
                 $query->where('is_released', false);
             }
 
-            // Récupération des jeux avec priorisation sur ceux ayant une cover, puis tri par date
+            if ($sort === 'rating') {
+                $query->orderByDesc('ratings_avg_score')->orderByDesc('release_date');
+            } elseif ($sort === 'hype') {
+                $query->orderByDesc('hypes_sum_hype_level')->orderByDesc('release_date');
+            } else {
+                $query->orderByRaw('CASE WHEN cover_url IS NOT NULL AND cover_url != "" THEN 0 ELSE 1 END')
+                    ->orderByDesc('release_date');
+            }
+
             $games = $query
-                ->orderByRaw('CASE WHEN cover_url IS NOT NULL AND cover_url != "" THEN 0 ELSE 1 END')
-                ->orderByDesc('release_date')
                 ->paginate(12)
                 ->withQueryString();
         }
