@@ -17,7 +17,7 @@ Route::get('/user/{user:name}', UserProfileController::class)->name('users.show'
 
 // Espace connecté (Breeze + notation & avis)
 Route::get('/dashboard', DashboardController::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware('auth')
     ->name('dashboard');
 
 Route::middleware('auth')->group(function () {

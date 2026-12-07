@@ -43,14 +43,14 @@
 
                         <x-slot name="content">
                             <x-dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
+                                Profil
                             </x-dropdown-link>
 
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <x-dropdown-link :href="route('logout')"
                                                  onclick="event.preventDefault(); this.closest('form').submit();">
-                                    {{ __('Log Out') }}
+                                    Déconnexion
                                 </x-dropdown-link>
                             </form>
                         </x-slot>
@@ -103,12 +103,12 @@
                 <div class="text-xs text-slate-400 mb-3">{{ Auth::user()->email }}</div>
                 <div class="space-y-2">
                     <a href="{{ route('profile.edit') }}" class="block text-sm text-slate-300 hover:text-white">
-                        {{ __('Profile') }}
+                        Profil
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="text-sm text-rose-400 hover:text-rose-300">
-                            {{ __('Log Out') }}
+                            Déconnexion
                         </button>
                     </form>
                 </div>
