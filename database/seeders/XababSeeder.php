@@ -78,11 +78,20 @@ class XababSeeder extends Seeder
         $gta6 = Game::where('slug', 'grand-theft-auto-vi')->first();
         if ($gta6) {
             Hype::updateOrCreate(
-                ['user_id' => $xabab->id, 'game_id' => $gta6->id],
-                [
-                    'hype_level' => 5,
-                    'is_post_release' => false,
-                ],
+                ['user_id' => $xabab->id, 'game_id' => $gta6->id, 'is_post_release' => false],
+                ['hype_level' => 3],
+            );
+        }
+
+        $zelda = Game::where('slug', 'the-legend-of-zelda-ocarina-of-time--1')->first();
+        if ($zelda) {
+            Hype::updateOrCreate(
+                ['user_id' => $xabab->id, 'game_id' => $zelda->id, 'is_post_release' => false],
+                ['hype_level' => 3],
+            );
+            Hype::updateOrCreate(
+                ['user_id' => $xabab->id, 'game_id' => $zelda->id, 'is_post_release' => true],
+                ['hype_level' => 3],
             );
         }
     }
