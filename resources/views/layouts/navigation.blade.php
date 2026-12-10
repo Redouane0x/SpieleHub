@@ -19,6 +19,11 @@
                         Catalogue
                     </a>
 
+                    <a href="{{ route('users.index') }}"
+                       class="text-sm font-medium transition {{ request()->routeIs('users.*') ? 'text-white border-b-2 border-indigo-500 pb-1' : 'text-slate-400 hover:text-white' }}">
+                        Membres
+                    </a>
+
                     @auth
                         <a href="{{ route('dashboard') }}"
                            class="text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'text-white border-b-2 border-indigo-500 pb-1' : 'text-slate-400 hover:text-white' }}">
@@ -89,6 +94,9 @@
         <div class="pt-2 pb-3 space-y-1 px-4">
             <a href="{{ route('games.index') }}" class="block py-2 text-sm font-medium text-slate-200 hover:text-white">
                 Catalogue
+            </a>
+            <a href="{{ route('users.index') }}" class="block py-2 text-sm font-medium text-slate-200 hover:text-white">
+                Membres
             </a>
             @auth
                 <a href="{{ route('dashboard') }}" class="block py-2 text-sm font-medium text-slate-200 hover:text-white">
