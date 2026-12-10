@@ -123,10 +123,16 @@
                                         <span class="text-xs text-slate-500">{{ $review->created_at->format('d/m/Y') }}</span>
                                     </div>
                                 </div>
-                                @if($review->title)
-                                    <div class="text-sm font-medium text-indigo-300">{{ $review->title }}</div>
+                                @if($review->contains_spoilers)
+                                    <div class="p-3 rounded-lg bg-black border border-slate-800 text-xs text-slate-400">
+                                        Avis masqué (Spoiler)
+                                    </div>
+                                @else
+                                    @if($review->title)
+                                        <div class="text-sm font-medium text-indigo-300">{{ $review->title }}</div>
+                                    @endif
+                                    <p class="text-sm text-slate-400 line-clamp-2">{{ $review->content }}</p>
                                 @endif
-                                <p class="text-sm text-slate-400 line-clamp-2">{{ $review->content }}</p>
                             </a>
                         @endif
                     @empty

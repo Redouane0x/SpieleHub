@@ -252,11 +252,38 @@
                             @endif
                         </div>
 
-                        @if($review->title)
-                            <h4 class="font-bold text-white text-base">{{ $review->title }}</h4>
-                        @endif
+                        @if($review->contains_spoilers)
+                            <div x-data="{ revealed: false }">
+                                <button type="button"
+                                        x-show="!revealed"
+                                        @click="revealed = true"
+                                        class="w-full text-left p-4 rounded-lg bg-black border border-slate-800 hover:border-slate-700 transition cursor-pointer">
+                                    <span class="text-xs font-medium text-slate-400">
+                                        Contenu masqué (Spoiler) | Cliquer pour afficher
+                                    </span>
+                                </button>
 
-                        <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">{{ $review->content }}</p>
+                                <div x-show="revealed" style="display: none;" class="space-y-2">
+                                    @if($review->title)
+                                        <h4 class="font-bold text-white text-base">{{ $review->title }}</h4>
+                                    @endif
+
+                                    <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">{{ $review->content }}</p>
+
+                                    <button type="button"
+                                            @click="revealed = false"
+                                            class="text-xs text-slate-500 hover:text-slate-300 transition">
+                                        Masquer le spoiler
+                                    </button>
+                                </div>
+                            </div>
+                        @else
+                            @if($review->title)
+                                <h4 class="font-bold text-white text-base">{{ $review->title }}</h4>
+                            @endif
+
+                            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">{{ $review->content }}</p>
+                        @endif
 
                         @if(auth()->id() === $review->user_id)
                             <form method="POST" action="{{ route('reviews.destroy', $review) }}" class="pt-2">
