@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#4338ca" />
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="url(#bg)" />
+    <!-- Manette de jeu stylisée -->
+    <path d="M21 23h22c5.523 0 10 4.477 10 10l1.2 8.4c.4 2.8-1.77 5.3-4.6 5.3-1.85 0-3.52-1.08-4.28-2.76L43.2 39.5c-.45-1-.15-.5-1.2-.5H22c-1.05 0-.75-.5-1.2.5l-2.12 4.44C17.92 45.62 16.25 46.7 14.4 46.7c-2.83 0-5-2.5-4.6-5.3L11 33c0-5.523 4.477-10 10-10Z" fill="#ffffff" />
+    <!-- Croix directionnelle (gauche) -->
+    <path d="M20 27.5v7M16.5 31h7" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" />
+    <!-- Boutons (droite) -->
+    <circle cx="44" cy="28.5" r="1.8" fill="#4f46e5" />
+    <circle cx="44" cy="34.5" r="1.8" fill="#4f46e5" />
+    <circle cx="41" cy="31.5" r="1.8" fill="#4f46e5" />
+    <circle cx="47" cy="31.5" r="1.8" fill="#4f46e5" />
+</svg>
