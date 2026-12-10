@@ -179,23 +179,39 @@ class IgdbGameService
 
     public function fetchTopRatedGames(int $limit = 30): array
     {
-        $body = 'fields '.self::FIELDS.";\n"
-            ."where version_parent = null & game_type = (0,8,9,10) & total_rating != null & total_rating_count >= 50;\n"
-            ."sort total_rating desc;\n"
-            ."limit {$limit};";
-
-        $response = $this->postGames($body);
-        if ($response === null) {
-            return [];
-        }
-
         $games = [];
-        foreach ($response->json() as $item) {
-            if (!is_array($item)) {
-                continue;
+
+        while (count($games) < $limit) {
+            $chunkSize = min(500, $limit - count($games));
+            $offset = count($games);
+
+            $body = 'fields '.self::FIELDS.";\n"
+                ."where version_parent = null & game_type = (0,8,9,10) & total_rating != null & total_rating_count >= 50;\n"
+                ."sort total_rating desc;\n"
+                ."limit {$chunkSize};\n"
+                ."offset {$offset};";
+
+            $response = $this->postGames($body);
+            if ($response === null) {
+                break;
             }
 
-            $games[] = $this->mapAttributes($item);
+            $items = $response->json();
+            if (!is_array($items) || $items === []) {
+                break;
+            }
+
+            foreach ($items as $item) {
+                if (!is_array($item)) {
+                    continue;
+                }
+
+                $games[] = $this->mapAttributes($item);
+            }
+
+            if (count($items) < $chunkSize) {
+                break;
+            }
         }
 
         return $games;

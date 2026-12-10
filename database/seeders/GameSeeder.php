@@ -17,7 +17,7 @@ class GameSeeder extends Seeder
             Genre::firstOrCreate(['name' => $genreName]);
         }
 
-        foreach ($igdb->fetchTopRatedGames(30) as $gameData) {
+        foreach ($igdb->fetchTopRatedGames(1000) as $gameData) {
             Game::updateOrCreate(
                 ['slug' => $gameData['slug']],
                 $gameData,
