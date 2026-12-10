@@ -8,7 +8,6 @@
         <title>{{ config('app.name', 'SpieleHub') }}</title>
 
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
