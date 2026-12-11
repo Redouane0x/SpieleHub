@@ -70,13 +70,21 @@
    IGDB_API_BASE_URL=https://api.igdb.com/v4
    ```
 
-4. **Seed la base de données (optionnel)**
+4. **Seed la base de données** *(recommandé pour le catalogue de jeux dès le démarrage)*
 
    ```bash
    php artisan db:seed
    ```
 
-   > Les seeders créent notamment des jeux de démonstration (`GameSeeder`) ainsi que des comptes utilisateurs de test (`TestUserSeeder` : `test@gmail.com` / `GrosSecret`, et `XababSeeder` : `xabab@spielehub.test` / `password`).
+   > Les seeders créent notamment les jeux et genres (`GameSeeder`) ainsi que des comptes utilisateurs de test (`TestUserSeeder` : `test@gmail.com` / `GrosSecret`, et `XababSeeder` : `xabab@spielehub.test` / `password`).
+
+   Si tu souhaites ajouter uniquement les jeux (et les genres) sans créer les comptes utilisateurs de test :
+
+   ```bash
+   php artisan db:seed --class=GameSeeder
+   ```
+
+
 
 5. **Lancer le serveur de développement**
 
