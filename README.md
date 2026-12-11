@@ -1,58 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SpieleHub
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SpieleHub** est une application web développée avec **Laravel** permettant de découvrir un catalogue de jeux vidéo, de suivre les sorties à venir, de noter les jeux, d'exprimer son niveau de *hype* et de publier des avis (avec gestion des spoilers).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalités principales
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Catalogue de jeux vidéo** (`/`, `/games`) :
+  - Recherche par titre ou genre.
+  - Filtrage par **genre** et par **statut de sortie** (sortis ou à venir).
+  - Tri par date de sortie récente, note moyenne ou niveau de *hype*.
+  - Intégration avec l'**API IGDB**  avec repli sur la base de données locale.
+- **Fiches détaillées de jeux** (`/games/{slug}`) :
+  - Informations complètes : jaquette, développeur, éditeur, plateformes, genres, date de sortie et résumé.
+  - Système de **notation** sur 5.
+  - Système de **hype** (avant et après la sortie du jeu).
+  - Publication et suppression d'**avis** avec marquage optionnel des spoilers.
+- **Espace membre & Communauté** :
+  - Authentification complète via **Laravel** (inscription, connexion, gestion du profil sur `/profile` et tableau de bord `/dashboard`).
+  - Annuaire des utilisateurs (`/users`) et profils publics (`/user/{name}`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Stack technique
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend** : PHP 8.3+, Laravel 13, Laravel Breeze
+- **Base de données** : SQLite (par défaut)
+- **Frontend** : Blade, Tailwind CSS
+- **APIs externes** : IGDB API (Twitch OAuth)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Prérequis
 
-## Agentic Development
+- **PHP** >= 8.3 
+- **Composer**
+- **Node.js** & **npm**
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Installation en local
 
-php artisan boost:install
-```
+1. **Cloner le dépôt**
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+   ```bash
+   git clone https://github.com/Redouane0x/SpieleHub.git SpieleHub
+   cd SpieleHub
+   ```
 
-## Contributing
+2. **Installation**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   touch database/database.sqlite
+   php artisan migrate
+   npm install
+   npm run build
+   ```
 
-## Code of Conduct
+3. **Configurer les variables d'environnement (`.env`)**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   Pour activer la recherche et l'import via l'API IGDB, renseigne tes clés dans `.env` :
 
-## Security Vulnerabilities
+   ```env
+   IGDB_CLIENT_ID=votre_client_id_twitch
+   IGDB_CLIENT_SECRET=votre_client_secret_twitch
+   IGDB_API_BASE_URL=https://api.igdb.com/v4
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Seed la base de données (optionnel)**
 
-## License
+   ```bash
+   php artisan db:seed
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   > Les seeders créent notamment des jeux de démonstration (`GameSeeder`) ainsi que des comptes utilisateurs de test (`TestUserSeeder` : `test@gmail.com` / `GrosSecret`, et `XababSeeder` : `xabab@spielehub.test` / `password`).
+
+5. **Lancer le serveur de développement**
+
+   ```bash
+   php artisan serve
+   npm run dev # Dans un second terminal
+   ```
+
+   L'application est ensuite accessible sur `http://localhost:8000`.
+
+---
+
+
+## Répartition des tâches
+
+- **Redouane** : Architecture initiale (modèles, migrations, routes, authentification), catalogue et fiches de jeux, système de notation et d'avis, style.
+- **Bryan** : Intégration de l'API IGDB (recherche, jeux à venir, genres), système de *hype* (avant/après sortie), tableau de bord, profils publics, masquage des spoilers et seeders.
