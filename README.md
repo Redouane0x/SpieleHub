@@ -2,6 +2,8 @@
 
 **SpieleHub** est une application web développée avec **Laravel** permettant de découvrir un catalogue de jeux vidéo, de suivre les sorties à venir, de noter les jeux, d'exprimer son niveau de *hype* et de publier des avis (avec gestion des spoilers).
 
+**Site en ligne** : https://spielehub.alwaysdata.net/
+
 ---
 
 ## Fonctionnalités principales
